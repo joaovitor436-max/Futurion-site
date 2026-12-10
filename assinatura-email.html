@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinatura Futurion</title>
+<style>
+  body { margin: 0; padding: 32px 16px; background: #f1f4f9; font-family: Arial, Helvetica, sans-serif; color: #0b1220; }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(11,18,32,.08); overflow-x: auto; }
+  .hint { font-size: 14px; line-height: 1.5; color: #4a5568; margin: 0 0 16px; }
+  button { margin-top: 16px; background: #1877ff; color: #fff; border: 0; border-radius: 8px; padding: 12px 18px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  #ok { margin-left: 10px; font-size: 14px; color: #1877ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="hint">Clique em <b>Copiar assinatura</b> e cole no Gmail em Configurações → Geral → Assinatura.</p>
+  <div class="card">
+
+<!-- ASSINATURA: início -->
+<div id="assinatura">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#0b1220;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:middle;">
+      <a href="https://futurionbr.com" target="_blank" style="text-decoration:none;">
+        <img src="https://futurionbr.com/minilogo.png" alt="Futurion" width="64" height="49" style="display:block;width:64px;height:49px;border:0;">
+      </a>
+    </td>
+    <td style="padding:0 0 0 18px;border-left:2px solid #1877ff;vertical-align:middle;">
+      <p style="margin:0;font-size:17px;line-height:22px;font-weight:bold;color:#0b1220;">João Vitor Alves</p>
+      <p style="margin:2px 0 0;font-size:13px;line-height:18px;color:#5b6475;">Sócio-proprietário&nbsp;&nbsp;<span style="color:#1877ff;">|</span>&nbsp;&nbsp;<b style="color:#1877ff;letter-spacing:1px;">FUTURION</b></p>
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:10px;font-size:13px;line-height:20px;">
+        <tr>
+          <td style="padding:0 10px 0 0;vertical-align:middle;color:#1877ff;font-weight:bold;font-size:10px;letter-spacing:1px;">WHATSAPP</td>
+          <td style="vertical-align:middle;"><a href="https://wa.me/5564999784620" target="_blank" style="color:#0b1220;text-decoration:none;">+55 64 99978-4620</a></td>
+        </tr>
+        <tr>
+          <td style="padding:0 10px 0 0;vertical-align:middle;color:#1877ff;font-weight:bold;font-size:10px;letter-spacing:1px;">E-MAIL</td>
+          <td style="vertical-align:middle;"><a href="mailto:contato@futurionbr.com" style="color:#0b1220;text-decoration:none;">contato@futurionbr.com</a></td>
+        </tr>
+        <tr>
+          <td style="padding:0 10px 0 0;vertical-align:middle;color:#1877ff;font-weight:bold;font-size:10px;letter-spacing:1px;">SITE</td>
+          <td style="vertical-align:middle;"><a href="https://futurionbr.com" target="_blank" style="color:#0b1220;text-decoration:none;">futurionbr.com</a></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:14px 0 0;">
+      <p style="margin:0;padding-top:10px;border-top:1px solid #e3e8f0;font-size:10px;line-height:14px;letter-spacing:2px;color:#5b6475;"><b style="color:#1877ff;">TECNOLOGIA</b> QUE IMPULSIONA. <b style="color:#1877ff;">SOLUÇÕES</b> QUE TRANSFORMAM.</p>
+    </td>
+  </tr>
+</table>
+</div>
+<!-- ASSINATURA: fim -->
+
+  </div>
+  <button type="button" onclick="copiar()">Copiar assinatura</button><span id="ok"></span>
+</div>
+<script>
+function copiar() {
+  var el = document.getElementById('assinatura');
+  var range = document.createRange();
+  range.selectNode(el);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  sel.removeAllRanges();
+  document.getElementById('ok').textContent = ok ? 'Copiada! Agora cole no Gmail.' : 'Selecione a assinatura e copie com Ctrl+C.';
+}
+</script>
+</body>
+</html>
